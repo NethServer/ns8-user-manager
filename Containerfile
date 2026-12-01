@@ -1,4 +1,4 @@
-FROM node:24.22.2 AS base
+FROM node:24.23.0 AS base
 WORKDIR /app
 RUN npm config set update-notifier false
 
