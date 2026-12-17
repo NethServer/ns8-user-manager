@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { Group } from '@/composables/useGroups'
+import type { BaseResponse } from '@/lib/axiosHelpers'
 import { NeInlineNotification, NeModal } from '@nethesis/vue-components'
 import axios from 'axios'
 import { ref } from 'vue'
@@ -26,11 +27,16 @@ function deleteGroup() {
   loading.value = true
   error.value = undefined
   axios
-    .post('/api/remove-group', {
+    .post<BaseResponse>('/api/remove-group', {
       group: props.group!.group
     })
-    .then(() => {
-      emit('delete')
+    .then((response) => {
+      // A group that no longer exists is already deleted
+      if (response.data.status == 'success' || response.data.message == 'group_not_found') {
+        emit('delete')
+      } else {
+        error.value = new Error('errors.unable_to_perform_action')
+      }
     })
     .catch((reason: Error) => {
       error.value = reason
