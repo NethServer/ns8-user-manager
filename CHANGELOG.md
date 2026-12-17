@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/NethServer/ns8-user-manager/compare/v1.3.0...v1.3.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* show remove failures in delete dialogs ([#214](https://github.com/NethServer/ns8-user-manager/issues/214)) ([ce861ee](https://github.com/NethServer/ns8-user-manager/commit/ce861ee5ca466edee66e0152bde72493733d7fa2))
+
 ## [1.3.0](https://github.com/NethServer/ns8-user-manager/compare/v1.2.8...v1.3.0) (2026-09-16)
 
 
