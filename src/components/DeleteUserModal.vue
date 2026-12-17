@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { User } from '@/composables/useUsers'
+import type { BaseResponse } from '@/lib/axiosHelpers'
 import { NeInlineNotification, NeModal } from '@nethesis/vue-components'
 import axios from 'axios'
 import { ref, watch } from 'vue'
@@ -36,11 +37,16 @@ function deleteUser() {
   loading.value = true
   error.value = undefined
   axios
-    .post('/api/remove-user', {
+    .post<BaseResponse>('/api/remove-user', {
       user: userToDelete.value!.user
     })
-    .then(() => {
-      emit('delete')
+    .then((response) => {
+      // A user that no longer exists is already deleted
+      if (response.data.status == 'success' || response.data.message == 'user_not_found') {
+        emit('delete')
+      } else {
+        error.value = new Error('errors.unable_to_perform_action')
+      }
     })
     .catch((reason: Error) => {
       error.value = reason
