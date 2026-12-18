@@ -193,7 +193,7 @@ function submit() {
           kind="primary"
           type="submit"
         >
-          {{ t('edit') }}
+          {{ t('save') }}
         </NeButton>
       </div>
     </template>

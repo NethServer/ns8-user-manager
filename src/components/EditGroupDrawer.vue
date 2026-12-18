@@ -142,7 +142,7 @@ function handleCancel() {
           kind="primary"
           type="submit"
         >
-          {{ t('user_manager.edit_group') }}
+          {{ t('save') }}
         </NeButton>
       </div>
     </template>
