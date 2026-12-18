@@ -6,6 +6,7 @@ import EditUserPasswordDrawer from '@/components/EditUserPasswordDrawer.vue'
 import { useGroups } from '@/composables/useGroups'
 import { usePasswordPolicy } from '@/composables/usePasswordPolicy'
 import { useUsers, type User } from '@/composables/useUsers'
+import type { BaseResponse } from '@/lib/axiosHelpers'
 import { useNotificationEngine } from '@/stores/notifications'
 import {
   faCircleCheck,
@@ -121,11 +122,15 @@ function handleUserChangedPassword() {
 
 function toggleUserLock(user: User) {
   axios
-    .post('/api/alter-user', {
+    .post<BaseResponse>('/api/alter-user', {
       user: user.user,
       locked: !user.locked
     })
-    .then(() => {
+    .then((response) => {
+      if (response.data.status != 'success') {
+        notifications.add('error', 'errors.generic', 'errors.unable_to_perform_action')
+        return
+      }
       fetchUsers()
       notifications.add(
         'success',
@@ -160,7 +165,7 @@ function toggleUserLock(user: User) {
       kind="error"
     />
     <NeSkeleton v-if="loading" :lines="10" />
-    <NeTable v-else>
+    <NeTable v-else card-breakpoint="2xl">
       <NeTableHead>
         <NeTableHeadCell>{{ t('user_manager.user_username') }}</NeTableHeadCell>
         <NeTableHeadCell>{{ t('user_manager.user_display_name') }}</NeTableHeadCell>
@@ -173,7 +178,7 @@ function toggleUserLock(user: User) {
       </NeTableHead>
       <NeTableBody>
         <NeTableRow v-for="(user, index) in data" :key="index">
-          <NeTableCell
+          <NeTableCell :data-label="t('user_manager.user_username')"
             >{{ user.user }}
             <span
               v-if="user.password_expiration > 0 && user.expired"
@@ -185,16 +190,24 @@ function toggleUserLock(user: User) {
               />
             </span>
           </NeTableCell>
-          <NeTableCell>{{ user.display_name.length != 0 ? user.display_name : '-' }}</NeTableCell>
-          <NeTableCell v-if="user.groups.length > 0">
+          <NeTableCell :data-label="t('user_manager.user_display_name')">{{
+            user.display_name.length != 0 ? user.display_name : '-'
+          }}</NeTableCell>
+          <NeTableCell v-if="user.groups.length > 0" :data-label="t('user_manager.user_group')">
             {{ user.groups.map((group) => group.label).join(', ') }}
           </NeTableCell>
-          <NeTableCell v-else>-</NeTableCell>
-          <NeTableCell v-if="user.mail">{{ user.mail }}</NeTableCell>
-          <NeTableCell v-else>-</NeTableCell>
-          <NeTableCell v-if="user.phone_extension">{{ user.phone_extension }}</NeTableCell>
-          <NeTableCell v-else>-</NeTableCell>
-          <NeTableCell>
+          <NeTableCell v-else :data-label="t('user_manager.user_group')">-</NeTableCell>
+          <NeTableCell v-if="user.mail" :data-label="t('user_manager.user_mail')">{{
+            user.mail
+          }}</NeTableCell>
+          <NeTableCell v-else :data-label="t('user_manager.user_mail')">-</NeTableCell>
+          <NeTableCell
+            v-if="user.phone_extension"
+            :data-label="t('user_manager.user_phone_extension')"
+            >{{ user.phone_extension }}</NeTableCell
+          >
+          <NeTableCell v-else :data-label="t('user_manager.user_phone_extension')">-</NeTableCell>
+          <NeTableCell :data-label="t('user_manager.user_status')">
             <div v-if="user.locked" class="flex items-center gap-2">
               <FontAwesomeIcon :icon="faCircleXmark" />
               <p>{{ t('user_manager.user_disabled') }}</p>
@@ -204,7 +217,7 @@ function toggleUserLock(user: User) {
               <p>{{ t('user_manager.user_enabled') }}</p>
             </div>
           </NeTableCell>
-          <NeTableCell>
+          <NeTableCell :data-label="t('user_manager.password_attributes')">
             <div class="flex flex-wrap items-center gap-2">
               <NeBadgeV2 v-if="user.must_change" :icon-clickable="false" kind="gray" size="sm">
                 <p class="text-nowrap">
@@ -223,8 +236,8 @@ function toggleUserLock(user: User) {
               </NeBadgeV2>
             </div>
           </NeTableCell>
-          <NeTableCell>
-            <div class="flex justify-center gap-2">
+          <NeTableCell :data-label="t('actions')">
+            <div class="-ml-2.5 flex gap-2 2xl:ml-0 2xl:justify-end">
               <NeButton kind="tertiary" size="sm" @click="userToEdit = user">
                 <FontAwesomeIcon :icon="faEdit" class="pr-2" />
                 {{ t('edit') }}

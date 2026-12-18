@@ -86,10 +86,12 @@ function handleGroupEdited() {
       </NeTableHead>
       <NeTableBody>
         <NeTableRow v-for="(group, index) in data" :key="index">
-          <NeTableCell>{{ group.group }}</NeTableCell>
-          <NeTableCell>{{ group.description }}</NeTableCell>
-          <NeTableCell>
-            <div class="flex items-center justify-end gap-2">
+          <NeTableCell :data-label="t('user_manager.group_name')">{{ group.group }}</NeTableCell>
+          <NeTableCell :data-label="t('user_manager.group_description')">{{
+            group.description
+          }}</NeTableCell>
+          <NeTableCell :data-label="t('actions')">
+            <div class="-ml-2.5 flex items-center gap-2 md:ml-0 md:justify-end">
               <NeButton kind="tertiary" size="sm" @click="groupToEdit = group">
                 <FontAwesomeIcon :icon="faEdit" class="pr-2" />
                 {{ t('edit') }}
