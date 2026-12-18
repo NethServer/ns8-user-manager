@@ -65,6 +65,7 @@
     },
     "edit": "Modifica",
     "save": "Salva",
+    "actions": "Azioni",
     "errors": {
         "generic": "Errore",
         "network": "Errore di rete",
