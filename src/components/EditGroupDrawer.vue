@@ -2,6 +2,7 @@
 import SideDrawer from '@/components/SideDrawer.vue'
 import type { Group } from '@/composables/useGroups'
 import { useUsers } from '@/composables/useUsers'
+import type { BaseResponse } from '@/lib/axiosHelpers'
 import {
   NeButton,
   NeCombobox,
@@ -56,13 +57,17 @@ function edit() {
   error.value = undefined
   loading.value = true
   axios
-    .post('/api/alter-group', {
+    .post<BaseResponse>('/api/alter-group', {
       group: name.value,
       description: description.value,
       users: users.value.map((user) => user.id)
     })
-    .then(() => {
-      emit('success')
+    .then((response) => {
+      if (response.data.status == 'success') {
+        emit('success')
+      } else {
+        error.value = new Error('errors.unable_to_perform_action')
+      }
     })
     .catch((reason: Error) => {
       error.value = reason
@@ -88,6 +93,12 @@ function handleCancel() {
   >
     <template #default>
       <form id="edit-group" class="space-y-4" @submit.prevent="edit">
+        <NeInlineNotification
+          v-if="error"
+          :description="t(error.message)"
+          :title="t('user_manager.cannot_save_group')"
+          kind="error"
+        />
         <NeTextInput v-model="name" :label="t('user_manager.group_name')" disabled />
         <NeTextInput
           v-model="description"
@@ -98,7 +109,7 @@ function handleCancel() {
         <NeInlineNotification
           v-if="errorUsers"
           :description="t(errorUsers.message)"
-          :title="t('errors.generic_error')"
+          :title="t('errors.generic')"
           kind="error"
         />
         <NeSkeleton v-if="loadingUsers" />

@@ -1,6 +1,9 @@
 {
     "user_manager": {
         "user_already_exists": "L'utente esiste già",
+        "group_already_exists": "Questo nome è già in uso",
+        "cannot_create_group": "Impossibile creare il gruppo",
+        "cannot_save_group": "Impossibile salvare il gruppo",
         "groups": "Gruppi",
         "user_enable": "Abilita",
         "tabs": {

@@ -3,7 +3,7 @@ import PasswordRequirementList from '@/components/PasswordRequirementList.vue'
 import SideDrawer from '@/components/SideDrawer.vue'
 import { useGroups } from '@/composables/useGroups'
 import { usePasswordPolicy } from '@/composables/usePasswordPolicy'
-import type { BaseResponse } from '@/lib/axiosHelpers'
+import type { BaseResponse, ErrorResponse } from '@/lib/axiosHelpers'
 import { MessageBag } from '@/lib/validation'
 import { useConfig } from '@/stores/config'
 import {
@@ -19,10 +19,6 @@ import {
 import axios from 'axios'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-
-interface ErrorResponse extends BaseResponse {
-  error: Array<{ error: string; field: string; parameter: string; value: string }>
-}
 
 const { t } = useI18n()
 
@@ -125,11 +121,11 @@ function submit() {
           emit('success')
         } else {
           const errorResponse = response.data as ErrorResponse
-          errorResponse.error.forEach((item) => {
-            if (item.error == 'user_already_exists') {
-              validationErrors.value.append('username', t('user_manager.user_already_exists'))
-            }
-          })
+          if (errorResponse.error?.some((item) => item.error == 'user_already_exists')) {
+            validationErrors.value.append('username', t('user_manager.user_already_exists'))
+          } else {
+            error.value = new Error('errors.unable_to_perform_action')
+          }
         }
       })
       .catch((reason: Error) => {

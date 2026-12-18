@@ -72,6 +72,8 @@ function handleCancel() {
 }
 
 function submit() {
+  loading.value = true
+  error.value = undefined
   axios
     .post<BaseResponse>('/api/alter-user', {
       user: props.user!.user,
@@ -82,8 +84,12 @@ function submit() {
       phone_extension: phoneExtension.value ? phoneExtension.value : '',
       no_password_expiration: noPasswordExpirationPolicy.value
     })
-    .then(() => {
-      emit('success')
+    .then((response) => {
+      if (response.data.status == 'success') {
+        emit('success')
+      } else {
+        error.value = new Error('errors.unable_to_perform_action')
+      }
     })
     .catch((reason: Error) => {
       error.value = reason

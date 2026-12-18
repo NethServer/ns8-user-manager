@@ -6,6 +6,7 @@ import EditUserPasswordDrawer from '@/components/EditUserPasswordDrawer.vue'
 import { useGroups } from '@/composables/useGroups'
 import { usePasswordPolicy } from '@/composables/usePasswordPolicy'
 import { useUsers, type User } from '@/composables/useUsers'
+import type { BaseResponse } from '@/lib/axiosHelpers'
 import { useNotificationEngine } from '@/stores/notifications'
 import {
   faCircleCheck,
@@ -121,11 +122,15 @@ function handleUserChangedPassword() {
 
 function toggleUserLock(user: User) {
   axios
-    .post('/api/alter-user', {
+    .post<BaseResponse>('/api/alter-user', {
       user: user.user,
       locked: !user.locked
     })
-    .then(() => {
+    .then((response) => {
+      if (response.data.status != 'success') {
+        notifications.add('error', 'errors.generic', 'errors.unable_to_perform_action')
+        return
+      }
       fetchUsers()
       notifications.add(
         'success',
