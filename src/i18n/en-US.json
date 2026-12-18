@@ -9,6 +9,8 @@
         "network": "Network error",
         "bad_response": "Server error, please try again later",
         "bad_request": "Bad request, please notify the administrator",
+        "internal_server_error": "Server error. Try again later.",
+        "service_unavailable": "Service temporarily unavailable. Try again later.",
         "unable_to_perform_action": "Unable to perform this action at the moment, please try again later.",
         "unauthorized": "Unauthorized",
         "forbidden": "Forbidden",

@@ -72,6 +72,8 @@
         "connection_aborted": "Impossibile connettersi al server",
         "bad_response": "Error sever, riprovare più tardi",
         "bad_request": "Richiesta errata, si prega di avvisare l'amministratore",
+        "internal_server_error": "Errore del server. Riprova più tardi.",
+        "service_unavailable": "Servizio temporaneamente non disponibile. Riprova più tardi.",
         "unable_to_perform_action": "Al momento non è possibile eseguire questa azione, riprovare più tardi.",
         "unauthorized": "Non autorizzato",
         "forbidden": "Vietato",
