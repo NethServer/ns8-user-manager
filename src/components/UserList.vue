@@ -165,7 +165,7 @@ function toggleUserLock(user: User) {
       kind="error"
     />
     <NeSkeleton v-if="loading" :lines="10" />
-    <NeTable v-else>
+    <NeTable v-else card-breakpoint="2xl">
       <NeTableHead>
         <NeTableHeadCell>{{ t('user_manager.user_username') }}</NeTableHeadCell>
         <NeTableHeadCell>{{ t('user_manager.user_display_name') }}</NeTableHeadCell>
