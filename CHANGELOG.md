@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/NethServer/ns8-user-manager/compare/v1.3.1...v1.3.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* show failures in create and edit forms ([#216](https://github.com/NethServer/ns8-user-manager/issues/216)) ([f00adcd](https://github.com/NethServer/ns8-user-manager/commit/f00adcd664b9859d2b700a8503e9197b0cfd6671))
+
 ## [1.3.1](https://github.com/NethServer/ns8-user-manager/compare/v1.3.0...v1.3.1) (2026-12-17)
 
 
