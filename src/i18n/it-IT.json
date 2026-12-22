@@ -1,6 +1,9 @@
 {
     "user_manager": {
         "user_already_exists": "L'utente esiste già",
+        "group_already_exists": "Questo nome è già in uso",
+        "cannot_create_group": "Impossibile creare il gruppo",
+        "cannot_save_group": "Impossibile salvare il gruppo",
         "groups": "Gruppi",
         "user_enable": "Abilita",
         "tabs": {
@@ -17,7 +20,6 @@
         "group_edit": "Modifica gruppo",
         "group_delete": "Elimina gruppo",
         "group_delete_modal_title": "Elimina gruppo",
-        "edit_group": "Modifica gruppo",
         "user_delete": "Cancella utente",
         "user_name": "Nome visualizzato",
         "user_display_name": "Nome visualizzato",
@@ -63,12 +65,15 @@
     },
     "edit": "Modifica",
     "save": "Salva",
+    "actions": "Azioni",
     "errors": {
         "generic": "Errore",
         "network": "Errore di rete",
         "connection_aborted": "Impossibile connettersi al server",
         "bad_response": "Error sever, riprovare più tardi",
         "bad_request": "Richiesta errata, si prega di avvisare l'amministratore",
+        "internal_server_error": "Errore del server. Riprova più tardi.",
+        "service_unavailable": "Servizio temporaneamente non disponibile. Riprova più tardi.",
         "unable_to_perform_action": "Al momento non è possibile eseguire questa azione, riprovare più tardi.",
         "unauthorized": "Non autorizzato",
         "forbidden": "Vietato",

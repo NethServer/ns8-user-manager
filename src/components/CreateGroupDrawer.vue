@@ -1,9 +1,13 @@
 <script lang="ts" setup>
 import SideDrawer from '@/components/SideDrawer.vue'
 import { useUsers } from '@/composables/useUsers'
+import type { ErrorResponse } from '@/lib/axiosHelpers'
+import { MessageBag } from '@/lib/validation'
 import {
+  focusElement,
   NeButton,
   NeCombobox,
+  NeInlineNotification,
   NeSkeleton,
   NeTextInput,
   type NeComboboxOption
@@ -25,7 +29,9 @@ const emit = defineEmits(['success', 'cancel'])
 const name = ref('')
 const description = ref('')
 const users = ref<Array<NeComboboxOption>>([])
+const nameRef = ref<InstanceType<typeof NeTextInput>>()
 
+const validationErrors = ref(new MessageBag())
 const loading = ref(false)
 const error = ref<Error>()
 
@@ -36,26 +42,32 @@ watch(
       name.value = ''
       description.value = ''
       users.value = []
+      validationErrors.value.clear()
+      error.value = undefined
     }
   }
 )
 
 async function submit() {
   loading.value = true
+  error.value = undefined
+  validationErrors.value.clear()
   try {
-    await axios.post('/api/add-group', {
+    const response = await axios.post<ErrorResponse>('/api/add-group', {
       group: name.value,
       description: description.value,
       users: users.value.map((user) => user.id)
     })
-    emit('success')
-  } catch (reason: unknown) {
-    if (reason instanceof Error) {
-      error.value = reason
+    if (response.data.status == 'success') {
+      emit('success')
+    } else if (response.data.error?.some((item) => item.error == 'group_already_exists')) {
+      validationErrors.value.append('group', t('user_manager.group_already_exists'))
+      focusElement(nameRef)
     } else {
-      error.value = new Error('An error occurred')
-      console.log(reason)
+      error.value = new Error('errors.unable_to_perform_action')
     }
+  } catch (reason: unknown) {
+    error.value = reason instanceof Error ? reason : new Error('errors.unable_to_perform_action')
   } finally {
     loading.value = false
   }
@@ -66,9 +78,17 @@ async function submit() {
   <SideDrawer :show="show" :title="t('user_manager.add_group')" @cancel="$emit('cancel')">
     <template #default>
       <form id="create-group" class="space-y-4" @submit.prevent="submit">
+        <NeInlineNotification
+          v-if="error"
+          :description="t(error.message)"
+          :title="t('user_manager.cannot_create_group')"
+          kind="error"
+        />
         <NeTextInput
+          ref="nameRef"
           v-model="name"
           :disabled="loading"
+          :invalid-message="validationErrors.getFirstMessage('group')"
           :label="t('user_manager.group_name')"
           required
         />
