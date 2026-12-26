@@ -16,7 +16,7 @@
     "@commitlint/cli": "^21.0.0",
     "@commitlint/config-conventional": "^21.0.0",
     "@eslint/js": "^10.0.0",
-    "@fontsource/poppins": "^5.0.8",
+    "@fontsource/poppins": "^6.0.0",
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-regular-svg-icons": "github:nethesis/Font-Awesome#regular",
     "@fortawesome/free-solid-svg-icons": "github:nethesis/Font-Awesome#solid",
